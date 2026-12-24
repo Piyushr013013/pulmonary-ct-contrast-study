@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Medical imaging data and outputs
+data/
+outputs/
+*.nii
+*.nii.gz
+*.dcm
+*.csv
+*.json
+*.npy
+*.npz
+
+# OS
+.DS_Store
+Thumbs.db

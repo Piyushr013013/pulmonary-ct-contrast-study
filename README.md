@@ -13,6 +13,7 @@ This pipeline analyzes chest CT scans from the Lung Image Database Consortium an
 - Performs measurement integrity and quality-control audits.
 
 ## Repository Structure
+- `src/00_cohort_and_segmentation.py` — Candidate cohort filter and resumable dual-GPU TotalSegmentator runner (`lung_vessels` + `lung_nodules`)
 - `src/01_config.py` — Paths and analysis parameters
 - `src/02_io_and_geometry_qc.py` — Volume loading, spatial alignment checks, and HU summary helper
 - `src/03_radiomics_feature_extraction.py` — Perinodular shells, vascular density, background HU, and signed contrast

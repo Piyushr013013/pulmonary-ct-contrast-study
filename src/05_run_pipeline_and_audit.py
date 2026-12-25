@@ -63,10 +63,11 @@ def main():
         "same_region_vessels_included_contrast": "contrast_signed_3_6_vessels_included",
     }
 
+    emphysema_col = next((c for c in ("laa950_percent", "laa950_pct") if c in merged.columns), None)
     stats_results = {}
-    if {"laa950_percent", "diameter_mm"}.issubset(merged.columns) and not merged.empty:
+    if emphysema_col and "diameter_mm" in merged.columns and not merged.empty:
         d = merged.copy()
-        d["emphysema_z"] = modeling.z_score(d["laa950_percent"])
+        d["emphysema_z"] = modeling.z_score(d[emphysema_col])
         d["log_diameter_z"] = modeling.z_score(np.log(pd.to_numeric(d["diameter_mm"], errors="coerce").clip(lower=0.01)))
         d["vascular_3_6_z"] = modeling.z_score(d["vascular_density_pct_3_6"])
         d["vascular_x_emphysema"] = d["vascular_3_6_z"] * d["emphysema_z"]
